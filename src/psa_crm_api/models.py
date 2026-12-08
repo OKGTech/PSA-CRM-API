@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from datetime import datetime
 
 class CompanyBaseObject(BaseModel):
     company_id: int
@@ -42,6 +43,7 @@ class TicketObject(BaseModel):
     contact_email: str | None = None
     contact_phone: str | None = None
     is_open: bool
+    closed_date: datetime | None = None
     resources: list[MemberObject] | None = None
 
 class TicketNoteObject(BaseModel):

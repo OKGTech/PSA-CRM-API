@@ -171,7 +171,7 @@ class ConnectWiseManage(PSACRMProvider):
         if not (ticket := await self._request_json(
             'GET',
             f'/service/tickets/{ticket_number}',
-            params={'fields': 'id,summary,closedFlag,board,status,company,contact,resources,contactEmailAddress,contactPhoneNumber'},
+            params={'fields': 'id,summary,closedFlag,closedDate,board,status,company,contact,resources,contactEmailAddress,contactPhoneNumber'},
         )):
             return None
 
@@ -209,6 +209,7 @@ class ConnectWiseManage(PSACRMProvider):
             contact_email=ticket.get('contactEmailAddress'),
             contact_phone=ticket.get('contactPhoneNumber'),
             is_open=ticket['closedFlag'] == False,
+            closed_date=ticket.get('closedDate'),
             resources=resource_list,
         )
 
